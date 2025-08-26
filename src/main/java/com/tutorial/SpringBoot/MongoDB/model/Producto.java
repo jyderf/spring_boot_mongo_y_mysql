@@ -1,11 +1,6 @@
 package com.tutorial.SpringBoot.MongoDB.model;
-
 import jakarta.persistence.Id;
-import org.bson.types.ObjectId;
-
-// ✅ Importación correcta de @Document de Spring Data MongoDB
-import org.springframework.data.mongodb.core.mapping.Document;
-
+import org.springframework.data.mongodb.core.mapping.Document;// ✅ Importación correcta de @Document de Spring Data MongoDB
 
 @Document(collection = "productos")
 public class Producto {

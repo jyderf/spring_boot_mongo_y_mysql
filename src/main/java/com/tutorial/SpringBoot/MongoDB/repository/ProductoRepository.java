@@ -7,7 +7,4 @@ import org.springframework.stereotype.Repository;// Importamos la anotación @Re
 @Repository
 public interface ProductoRepository extends MongoRepository<Producto, ObjectId> {
 
-    //Producto findById(ObjectId id);
-    //void deleteById(ObjectId id);
-
 }

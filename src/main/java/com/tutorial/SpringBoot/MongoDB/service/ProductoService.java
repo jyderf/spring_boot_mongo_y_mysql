@@ -24,19 +24,19 @@ public class ProductoService {
 
     // ⚠️ CAMBIO: findById devuelve Optional, no directamente Producto
     public Producto get(ObjectId id){
-        return productoRepository.findById(id).orElse(null); // ← aquí está el cambio
+        return productoRepository.findById(id).orElse(null);
     }
 
     public Producto update(ObjectId id, Producto producto){
         // ⚠️ CAMBIO: también aquí, antes devolvía directamente Producto
-        Producto productoActual = productoRepository.findById(id).orElse(null); // ← aquí está el cambio
+        Producto productoActual = productoRepository.findById(id).orElse(null);
         if(productoActual != null){
             productoActual.setProducto(producto.getProducto());
             productoActual.setCosto(producto.getCosto());
             productoActual.setPrecio(producto.getPrecio());
             productoActual.setIdcategoria(producto.getIdcategoria());
 
-            return productoRepository.save(productoActual); // ⚠️ CAMBIO: antes guardabas "producto", ahora guardo "productoActual"
+            return productoRepository.save(productoActual);
         }
         return null; // si no existe, devolvemos null
     }
